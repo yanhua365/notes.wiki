@@ -122,4 +122,4 @@ public interface ServiceRepository extends CrudRepository<Service, Long>, JpaSpe
 </ehcache>
 ```
 
-> 以上配置需在自己的环境中验证，另外有一些疑问（1）当对象保存更新或删除时，查询缓存会自动失效吗？（2）必须显示指定@Query吗？用Spring-Data-JPA的默认方法是否可行？
+> 以上配置需在自己的环境中验证，另外有一些疑问（1）当对象保存更新或删除时，查询缓存会自动失效吗？（2）必须显示指定@Query吗？用Spring-Data-JPA的默认方法是否可行？（3）SimpleCacheManager和EhCache的配置好像不匹配。
