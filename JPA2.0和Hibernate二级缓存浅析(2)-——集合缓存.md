@@ -5,6 +5,8 @@ JPA标准里没有集合缓存相关的注解，根据[这篇文章](http://stac
 private Set<Student> supervisionGroup;
 ```
 
+> 有个疑问：如果集合的lazy属性是false的时候，需要集合缓存吗？集合缓存会器作用吗？
+
 文章里也解释里一对多，多对一关联时命中缓存的原理：
 
 
