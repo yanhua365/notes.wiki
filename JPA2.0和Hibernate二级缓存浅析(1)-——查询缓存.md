@@ -34,9 +34,9 @@ class C{
 
 这三个对象都是全局的配置对象，很少修改，适合缓存，其中B比较关键，它和A，C都有管理，和A是单向的多对一管理，和C是双向一对多关联，C是一个值对象，只有通过B才能访问到它。
 
-有一下几个问题需要回答：
 
-### Spring JPA Data里如何使用查询缓存
+
+这一节里主要探讨Spring JPA Data里如何使用查询缓存
 
 参考 [这篇文章](http://stackoverflow.com/questions/18872643/spring-data-hibernate-query-caching-not-working),关键的几点：
 
@@ -123,9 +123,3 @@ public interface ServiceRepository extends CrudRepository<Service, Long>, JpaSpe
 ```
 
 > 以上配置需在自己的环境中验证，另外有一些疑问（1）当对象保存更新或删除时，查询缓存会自动失效吗？（2）必须显示指定@Query吗？用Spring-Data-JPA的默认方法是否可行？
-
-
-### JPA里如何用集合缓存
-
-
-### 单向一对多在关联访问时会使用缓存吗
