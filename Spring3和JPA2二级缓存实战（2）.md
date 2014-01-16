@@ -55,3 +55,18 @@ public interface UpdateTemplateRepository extends JpaRepository<UpdateTemplate, 
 
 }
 ```
+
+
+## 其他方案
+
+有人用下面的方案更简单实现了查询缓存：
+
+```
+public interface ServiceRepository extends CrudRepository<Service, Long>, JpaSpecificationExecutor<Service> {
+    @Cacheable("merchantServices")
+    @Query("select s from Service s JOIN s.statusList sas where s.status=?1 and s.priviligedUser.priviligedUserType IN (2,4) and (s.id IN (select st.id from Service st inner join st.tags tag where tag IN (?3)) or s.serviceType IN (?2)) and sas.active=true and sas.transactorType=?4 ORDER BY s.name")
+    List<Service> getAllMerchantServicesByStatusTypeAndTags(ServiceStatus status, List<ServiceType> type, List<String> tags, TransactorType transactor);
+}
+```
+
+http://stackoverflow.com/questions/18872643/spring-data-hibernate-query-caching-not-working
