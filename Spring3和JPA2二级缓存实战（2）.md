@@ -70,3 +70,16 @@ public interface ServiceRepository extends CrudRepository<Service, Long>, JpaSpe
 ```
 
 http://stackoverflow.com/questions/18872643/spring-data-hibernate-query-caching-not-working
+
+但是这种缓存的失效需要自己来管理，比如看Spring Data JPA Example里的代码：
+```
+public interface CachingUserRepository extends CrudRepository<User, Long> {
+
+        @Override
+        @CacheEvict("byUsername")
+        <S extends User> S save(S entity);
+
+        @Cacheable("byUsername")
+        User findByUsername(String username);
+}
+```
