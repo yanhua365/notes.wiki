@@ -83,3 +83,4 @@ public interface CachingUserRepository extends CrudRepository<User, Long> {
         User findByUsername(String username);
 }
 ```
+https://github.com/spring-projects/spring-data-jpa-examples/blob/master/spring-data-jpa-example/src/main/java/org/springframework/data/jpa/example/repository/caching/CachingUserRepository.java
