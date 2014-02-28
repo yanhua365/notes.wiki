@@ -1,4 +1,4 @@
-项目使用了Spring3.2.6和Hibernate4.1，没有使用JPA。想在Model的基类里统一处理创建时间和最后更新时间。
+项目使用了Spring3.2.6和Hibernate4.1，没有使用JPA。想在Model的基类里统一处理创建时间和最后更新时间。(https://docs.jboss.org/hibernate/entitymanager/3.6/reference/en/html/listeners.html)
 
 ## 在实体类上使用JPA的@PrePersist等Annotation（失败）
 
