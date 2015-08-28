@@ -14,12 +14,7 @@
 
 ## 用Spring Data JPA来查询
 
-```
-public void sendGifts() {
+```java
  Predicate shouldRecieveGiftToday = hasBirthday().and(isLongTermCustomer());
- for(Customer customer: customerRepository.findAll(shouldRecieveGiftToday)) {
-  giftSender.sendGiftTo(customer);
- }
-}
-
+ List<Customer > customers = customerRepository.findAll(shouldRecieveGiftToday));
 ```
