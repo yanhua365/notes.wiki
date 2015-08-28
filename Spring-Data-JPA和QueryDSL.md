@@ -15,8 +15,11 @@
 ## 用Spring Data JPA来查询
 
 ```java
- Predicate shouldRecieveGiftToday = hasBirthday().and(isLongTermCustomer());
- List<Customer > customers = customerRepository.findAll(shouldRecieveGiftToday));
+ Predicate shouldRecieveGiftToday = hasBirthday()
+                                    .and(isLongTermCustomer());
+
+ List<Customer > customers = customerRepository
+                                .findAll(shouldRecieveGiftToday));
 ```
 
 > Repository需要实现QueryDslPredicateExecutor 接口即可。
@@ -36,3 +39,5 @@ public class CustomerRepositoryImpl
  }
 }
 ```
+
+参考： https://blog.42.nl/articles/spring-data-jpa-with-querydsl-repositories-made-easy/
